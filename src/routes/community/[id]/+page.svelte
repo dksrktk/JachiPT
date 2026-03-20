@@ -6,6 +6,7 @@
 	let post: Post | null = $state(null);
 	let commentContent = $state('');
 	let commentAuthor = $state('');
+	let isAnonymous = $state(false);
 	let loading = $state(false);
 	let error = $state('');
 
@@ -32,13 +33,14 @@
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
 					content: commentContent,
-					author: commentAuthor
+					author: isAnonymous ? '익명' : commentAuthor
 				})
 			});
 
 			if (res.ok) {
 				commentContent = '';
 				commentAuthor = '';
+				isAnonymous = false;
 				await loadPost();
 			}
 		} finally {
@@ -88,7 +90,18 @@
 			<h2>댓글 ({post.comments.length})</h2>
 
 			<form onsubmit={(e) => { e.preventDefault(); submitComment(); }} class="comment-form">
-				<input type="text" bind:value={commentAuthor} placeholder="닉네임 (선택)" />
+				<div class="author-row">
+					<input
+						type="text"
+						bind:value={commentAuthor}
+						placeholder="닉네임"
+						disabled={isAnonymous}
+					/>
+					<label class="anon-checkbox">
+						<input type="checkbox" bind:checked={isAnonymous} />
+						익명
+					</label>
+				</div>
 				<textarea bind:value={commentContent} placeholder="댓글을 입력하세요" rows="3" required
 				></textarea>
 				<button type="submit" disabled={loading}>
@@ -171,6 +184,35 @@
 		flex-direction: column;
 		gap: 0.75rem;
 		margin-bottom: 2rem;
+	}
+
+	.author-row {
+		display: flex;
+		gap: 1rem;
+		align-items: center;
+	}
+
+	.author-row input[type="text"] {
+		flex: 1;
+	}
+
+	.author-row input:disabled {
+		opacity: 0.5;
+	}
+
+	.anon-checkbox {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: #aaa;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.anon-checkbox input[type="checkbox"] {
+		width: 18px;
+		height: 18px;
+		cursor: pointer;
 	}
 
 	.comment-form input,
