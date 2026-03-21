@@ -8,7 +8,9 @@
 	<nav>
 		<a href="/" class="logo">JachiPT</a>
 		<div class="tabs">
-			<a href="/" class:active={$page.url.pathname === '/'}>챗봇</a>
+			<a href="/chat" class:active={$page.url.pathname === '/chat'}>챗봇</a>
+			<a href="/contract" class:active={$page.url.pathname === '/contract'}>계약체크</a>
+			<a href="/defect" class:active={$page.url.pathname === '/defect'}>하자대응</a>
 			<a href="/community" class:active={$page.url.pathname.startsWith('/community')}>커뮤니티</a>
 		</div>
 	</nav>
